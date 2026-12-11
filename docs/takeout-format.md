@@ -91,7 +91,7 @@ There are no coordinates, address, category, `place_id`, or saved date in the CS
 ### Quirks
 
 - **Blank row.** Every file has one blank row (`,,,,`) directly after the header. Skip rows where all fields are empty.
-- **Missing header.** In two files the first line is not the header. It is a multi-line list description, quoted, with no header row following it. Detect the header by content (`Title,Note,URL,Tags,Comment`) rather than assuming line 1. The description is the only list-level metadata Takeout exports, so keep it when present.
+- **Description before the header.** In two files the first line is not the header. It is a multi-line list description in one quoted field, followed by a blank row, and the header row comes after that (row 3). Detect the header by content (`Title,Note,URL,Tags,Comment`) rather than assuming line 1. The description is the only list-level metadata Takeout exports, so keep it when present.
 - **Multi-membership.** A place can be in several lists. In the observed export, about 200 places appear in more than one list, up to four.
 - **No ordering guarantee.** Row order within a list is not documented. Do not rely on it.
 - **Empty lists.** 10 of 274 lists with a header contain no places, only the header and blank row.

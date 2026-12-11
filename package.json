@@ -1,0 +1,11 @@
+{
+  "name": "gmaps-list-hub",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Searchable, groupable viewer for Google Maps saved lists from a Google Takeout export",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 5173",
+    "test": "node --test"
+  }
+}

@@ -129,4 +129,23 @@ Stack is not decided. The leading candidate is TypeScript with a static bundler,
 
 ## Status
 
-Idea stage. Nothing implemented yet.
+Proof of concept. A no-build web app that imports the Takeout `Saved/` list CSVs and gives you:
+
+- Search across list titles, derived city and topic, and the names of the places in each list.
+- Group by city, topic, or nothing. Lists with no city fall into a "No city" group at the bottom.
+- A topic filter, and expandable lists that link out to each place in Google Maps.
+
+City and topic come from the rule-based list-name parser in [`src/heuristic.js`](src/heuristic.js) (see [docs/list-name-experiment.md](docs/list-name-experiment.md)). Not built yet: user-editable list records, the model pass, `Saved Places.json` import, and Places API enrichment.
+
+### Run it
+
+No dependencies to install.
+
+```sh
+npm start        # serves http://localhost:5173 (python3 -m http.server)
+npm test         # unit tests, node's built-in runner
+```
+
+Open the page and drop your unzipped Takeout folder on it (or use the pickers). **Load sample data** loads fictional lists from `sample/`. Your files are read in the browser and never uploaded.
+
+Code layout: `src/csv.js` (parser), `src/heuristic.js` (title parsing), `src/importer.js` (files to list records), `src/group.js` (search, filter, grouping), `src/app.js` (DOM).

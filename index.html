@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>gmaps-list-hub</title>
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>gmaps-list-hub</h1>
+      <p class="privacy">Files are read in your browser and never uploaded.</p>
+    </header>
+
+    <main>
+      <section id="import" aria-label="Import">
+        <div id="dropzone" class="dropzone" tabindex="0">
+          <p><strong>Drop your Takeout folder here</strong>, or choose it below.</p>
+          <p class="hint">
+            Select <em>Saved</em> in Google Takeout, unzip it, then pick the folder (or its CSV files).
+          </p>
+          <div class="buttons">
+            <label class="button">
+              Choose folder
+              <input id="pick-folder" type="file" webkitdirectory hidden />
+            </label>
+            <label class="button">
+              Choose CSV files
+              <input id="pick-files" type="file" accept=".csv,text/csv" multiple hidden />
+            </label>
+            <button id="load-sample" type="button" class="button secondary">Load sample data</button>
+          </div>
+        </div>
+        <p id="status" role="status"></p>
+      </section>
+
+      <section id="viewer" hidden aria-label="Lists">
+        <div class="controls">
+          <input id="search" type="search" placeholder="Search lists and places" aria-label="Search" autocomplete="off" />
+          <label>
+            Group by
+            <select id="group-by">
+              <option value="city">City</option>
+              <option value="topic">Topic</option>
+              <option value="none">None</option>
+            </select>
+          </label>
+          <label>
+            Topic
+            <select id="topic"></select>
+          </label>
+        </div>
+        <p id="summary" class="summary"></p>
+        <div id="results"></div>
+      </section>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
