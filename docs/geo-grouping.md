@@ -34,7 +34,8 @@ Options, in order of cost:
 - There is no documented way to turn a feature ID or CID into a `place_id`. Google's docs point to searching by name and coordinates, or to the Place ID finder.
 - Several third-party guides claim the legacy Place Details endpoint accepts a `cid` parameter. Others say the Places API never accepts a CID. The sources conflict and the behavior is undocumented, so treat it as unreliable until tested.
 - Place IDs are reported to go stale. One guide reports nearly half of one developer's converted IDs stopped working after six months. Keep the CID or feature ID next to any `place_id`.
-- The dependable path is Text Search using the title parsed from the URL, biased to the list's city. That costs a request per place and can mismatch common names, so confidence scoring and a review step are needed.
+- The dependable path is Text Search using the saved title plus the list's city. That costs a request per place and can mismatch common names.
+- **Tested** in [places-api-resolution.md](places-api-resolution.md): the legacy `cid` call was denied (legacy API not enabled), so it stays unconfirmed. Text Search with title plus city matched the exact place for 28 of 30 sampled CSV places, and each result can be verified because `googleMapsUri` carries the `cid`. So mismatches can be detected instead of needing confidence scoring.
 
 ### Cost and caching (verify before relying)
 
@@ -119,9 +120,9 @@ The list record has `city` as a single labeled value. Multi-city lists are commo
 
 ## Open questions
 
-- Does the legacy Place Details `cid` parameter still work? Test it with a few real CIDs before designing around it.
+- Does the legacy Place Details `cid` parameter still work? Not determined: the legacy API was not enabled on the test key (see [places-api-resolution.md](places-api-resolution.md)). Text Search with `cid` verification makes the answer less important.
 - Which Places API tier do `location` and `addressComponents` belong to, and what are the current prices and free allowances?
 - What do Google's terms actually permit for storing coordinates and address components?
-- Can a feature ID or the parsed name in the URL be resolved more reliably than Text Search, for example by also passing the `lo` half somewhere?
+- Can resolution beat 93% exact matches (title plus city), for example by searching again with a different query when the `cid` check fails?
 - Is a nearest-city gazetteer accurate enough, or does a boundary dataset matter for cities that border each other?
 - What clustering method avoids chaining without a per-user radius setting?
